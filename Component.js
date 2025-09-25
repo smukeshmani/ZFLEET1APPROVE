@@ -1,0 +1,1 @@
+sap.ui.define(["sap/ui/core/UIComponent","sap/ui/Device","ZFLEET_APPROVAL/ZFLEET_APPROVAL/model/models"],function(e,t,i){"use strict";return e.extend("ZFLEET_APPROVAL.ZFLEET_APPROVAL.Component",{metadata:{manifest:"json"},init:function(){e.prototype.init.apply(this,arguments);this.getRouter().initialize();this.setModel(i.createDeviceModel(),"device")}})});

@@ -1,0 +1,171 @@
+<mvc:View controllerName="ZFLEET_APPROVAL.ZFLEET_APPROVAL.controller.View1" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m"  
+          xmlns:html="http://www.w3.org/1999/xhtml" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified"
+	      xmlns:l="sap.ui.layout">
+	<App id="idAppControl">
+		<pages>
+			<Page title="{i18n>title}" titleAlignment = "Center">
+				<content>
+				    	<MessageStrip visible="{localModel2>/Visible}"
+							text="{localModel2>/Text}"
+							type="{localModel2>/Type}"
+							showIcon="true"
+							showCloseButton="true"
+							class="sapUiMediumMarginBottom">
+						</MessageStrip>
+						<VBox class="sapUiSmallMargin">
+						<f:SimpleForm id="IdEmpDetail"
+						              editable="false" 
+						              layout="ResponsiveGridLayout"
+						              title="Service Request Details"
+						              labelSpanXL="4"
+									  labelSpanL="4"
+									  labelSpanM="12"
+									  labelSpanS="12"
+								      adjustLabelSpan="false"
+								      emptySpanXL="0"
+									  emptySpanL="0"
+									  emptySpanM="0"
+									  emptySpanS="0"
+							          columnsXL="2"
+								      columnsL="2"
+									  columnsM="1"
+									  singleContainerFullSize="false">
+							<f:content>
+								    <core:Title text="" />
+								  	<Label text="Request ID" design="Bold"/>
+								    <Text id="idRequestId" text="{/RequestId}"  ></Text>
+									<Label text="Employee Number"/>
+								    <Text id="idPernr" text="{/Pernr}" ></Text>
+									<Label text="Employee Name"/>
+									<Text id="idNameEn" text="{/NameEn}" ></Text>
+									<Label text="Employee Name(Arabic)"/>
+									<Text id="idNameAr" text="{/NameAr}" ></Text>
+									<Label text="Position Code"/>
+									<Text text="{/PositionId}" id="idPositionCode"></Text>
+									<Label text="Position"/>
+									<Text text="{/PositionTextEn}" id="idPositionEn"></Text>
+									<Label text="Position(Arabic)"/>
+									<Text text="{/PositionTextAr}" id="idPositionAr"></Text>
+								    <Label text="Department"/>
+									<Text text="{/DepartmentEn}" id="idDepartmentEn"></Text>
+									<Label text="Department(Arabic)"/>
+									<Text text="{/DepartmentAr}" id="idDepartmentAr"></Text>
+								  
+								    <core:Title text="" />
+								    <Label text=""/>
+								    <Text text="" id="Blank"></Text>
+									<Label text="CompanyCode"/>
+									<Text text="{/Cocd}" id="idCocd"></Text>
+									<Label text="Company name"/>
+									<Text text="{/CocdDesc}" id="idCompanyName"></Text>
+									<Label text="Employee Grade/Group ID" />
+									<Text id="idEmpSubGroup" text ="{/EmpSubgroup}"></Text>
+								    <Label text="Employee Grade/Group Desc." />
+									<Text id="idEmpSubGroupDesc" text="{/EmpSubgroupDesc}"></Text>
+									<Label text="Iquama No"/>
+									<Text id="idIquama" text="{/IdNoEn}" ></Text>
+                                    <Label text="Driving license No"/>
+									<Text id="idDl" text="{/Dl}" ></Text>
+							</f:content>
+					 	 </f:SimpleForm>
+					</VBox>
+					<!--Vehicle type -->
+						<VBox class="sapUiSmallMargin">
+						<f:SimpleForm id="IdVehicleSelection"
+						              editable="false" 
+						              layout="ResponsiveGridLayout"
+						              title="Vehicle Details"
+						              labelSpanXL="4"
+									  labelSpanL="4"
+									  labelSpanM="12"
+									  labelSpanS="12"
+								      adjustLabelSpan="false"
+								      emptySpanXL="0"
+									  emptySpanL="0"
+									  emptySpanM="0"
+									  emptySpanS="0"
+							          columnsXL="2"
+								      columnsL="2"
+									  columnsM="1"
+									  singleContainerFullSize="false">
+							 <f:content>
+				        	    <Label text="Selected Vehicle" />
+							 	<Text id="idVehicleTypeText" text="{localModel>/VehicleTypeText}"  visible="{localModel>/VehicleTypeVisible}" ></Text>
+				        	    <Label text="Selected Monthly Rent" />
+								<Text id="idInstallmentText"  text="{localModel>/InstallmentText}" visible="{localModel>/MonthlyRentVisible}" ></Text>
+								<core:Title text="" />
+                                <Label text="Comments" required="true" />
+							    <TextArea id="idComments"  value="{localModel>/Comments}" maxLength="100" visible="false" required="true" />
+							 </f:content>
+							 </f:SimpleForm>
+							</VBox>
+							
+					    <VBox class="sapUiSmallMargin">
+						<f:SimpleForm id="IdApprovalChecks"
+						              editable="false" 
+						              layout="ResponsiveGridLayout"
+						              title="Approval Activities"
+						              labelSpanXL="4"
+									  labelSpanL="4"
+									  labelSpanM="12"
+									  labelSpanS="12"
+									  singleContainerFullSize="true"
+									  visible = "{localModel3>/ApprovalChecksVisible}">
+							 <f:content>
+				        	    <CheckBox text="Available In Fleet" id="idfleetcheck1"  selected="false" visible="{localModel3>/ExistingFleetVisible}" wrapping="true" width="400px">
+				        	    	<layoutData>
+										<l:GridData linebreak="true"
+											indentL="1"
+											indentM="1" />
+									</layoutData>
+				        	    </CheckBox>
+				        	    
+				        	    <CheckBox text="Unit Allocated and Fleet Master Updated" id="idfleetcheck12"  selected="false" visible="{localModel3>/AllocateUnitVisbile}"
+				        	         wrapping="true" width="400px">
+				        	    	<layoutData>
+										<l:GridData linebreak="true"
+											indentL="1"
+											indentM="1" />
+									</layoutData>
+				        	    </CheckBox>
+				        	    <CheckBox text="TAMM Updated" id="idfleetcheck13"  selected="false" visible="{localModel3>/TammUpdatedVisbile}">
+				        	    	<layoutData>
+										<l:GridData linebreak="true"
+											indentL="1"
+											indentM="1" />
+									</layoutData>
+				        	    </CheckBox>
+				        	    <CheckBox text="Cost Center Updated/Asset ID created" id="idfincheck11"  selected="false" visible="{localModel3>/CCUpdatedVisible}">
+				        	    	<layoutData>
+										<l:GridData linebreak="true"
+											indentL="1"
+											indentM="1" />
+									</layoutData>
+				        	    </CheckBox>
+				        	    <CheckBox text="Payroll Updated" id="idpayrollcheck11"  selected="false" visible="{localModel3>/PayrollUpdated}">
+				        	    	<layoutData>
+										<l:GridData linebreak="true"
+											indentL="1"
+											indentM="1" />
+									</layoutData>
+				        	    </CheckBox>
+							  </f:content>
+							 </f:SimpleForm>
+							</VBox>
+							</content>
+				<footer>
+		        	 <OverflowToolbar id="otbFooter">
+				     <ToolbarSpacer/>
+				     <Button type="Emphasized" text="Save" press="onApprove" width="200px" id = "IdApprove" visible="{localModel>/ApproveRequestVisible}" >
+			   		 <layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+		    		 </Button>
+<!--		    		  <Button type="Emphasized" text="Reject" press="onReject" width="200px" id = "IdReject" visible="{localModel>/RejectRequestVisible}" >
+			   		 <layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+		    		 </Button>-->
+		    		 <ToolbarSpacer/>
+			         </OverflowToolbar>
+	            	</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>
